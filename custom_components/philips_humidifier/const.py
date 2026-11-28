@@ -37,6 +37,10 @@ DP_FILTER_DRY: Final = "115"
 
 LIGHT_OFF: Final = "light_off"
 LIGHT_HUMIDITY: Final = "humid_mode"
+LIGHT_AMBIENT_WARM: Final = "ambient_warm"
+LIGHT_AMBIENT_DAWN: Final = "ambient_dawn"
+LIGHT_AMBIENT_CALM: Final = "ambient_calm"
+LIGHT_AMBIENT_BREATH: Final = "ambient_breath"
 
 MODE_AUTO: Final = "Auto_mode"
 MODE_SLEEP: Final = "Sleep_mode"

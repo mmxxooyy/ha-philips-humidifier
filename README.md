@@ -17,7 +17,7 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | Platform | Entities |
 | --- | --- |
 | `humidifier` | Power on/off, current humidity, target humidity (20–70 %) |
-| `select` | Operating mode (Auto / Sleep), light mode (Off / Humidity), light brightness (Off / Dim / Bright) |
+| `select` | Operating mode (Auto / Sleep), light mode (Humidity, four ambient scenes, Off), light brightness (Off / Dim / Bright) |
 | `sensor` | Temperature, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default) |
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
 
@@ -147,7 +147,7 @@ logger:
 | 101 | Filter remaining percentage |
 | 102 | Filter lifetime |
 | 103 | Target humidity |
-| 104 | Light mode (`light_off`, `humid_mode`) |
+| 104 | Light mode (`humid_mode`, `ambient_warm`, `ambient_dawn`, `ambient_calm`, `ambient_breath`, `light_off`) |
 | 105 | Continuous monitoring |
 | 106 | Light brightness (`Off`, `Low`, `Bright`) |
 | 107 | Child lock |
@@ -162,7 +162,9 @@ their semantics are confirmed. The enum value sets below were verified by
 writing each candidate to the device and reading it back:
 
 - DP 6 operating mode: `Auto_mode`, `Sleep_mode`
-- DP 104 light mode: `light_off`, `humid_mode`
+- DP 104 light mode: `humid_mode` (Humidity), `ambient_warm` (Warm sunset),
+  `ambient_dawn` (Orange dawn), `ambient_calm` (Clear blue sky),
+  `ambient_breath` (Romantic gradient), `light_off` (Off)
 - DP 106 light brightness: `Off`, `Low`, `Bright` (shown as Off / Dim / Bright, matching the app)
 
 ## Security

@@ -75,8 +75,12 @@
       "light_mode": {
         "name": "灯光模式",
         "state": {
-          "off": "关闭",
-          "humidity": "湿度显示"
+          "humidity": "湿度灯",
+          "warm_sunset": "暖黄落日",
+          "orange_dawn": "橘彩晨光",
+          "clear_blue": "浅蓝晴空",
+          "gradient": "浪漫渐变",
+          "off": "关闭"
         }
       },
       "light_brightness": {

@@ -75,8 +75,12 @@
       "light_mode": {
         "name": "Light mode",
         "state": {
-          "off": "Off",
-          "humidity": "Humidity"
+          "humidity": "Humidity",
+          "warm_sunset": "Warm sunset",
+          "orange_dawn": "Orange dawn",
+          "clear_blue": "Clear blue sky",
+          "gradient": "Romantic gradient",
+          "off": "Off"
         }
       },
       "light_brightness": {
