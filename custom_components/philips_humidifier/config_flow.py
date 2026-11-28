@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import voluptuous as vol
@@ -12,7 +13,7 @@ from homeassistant.config_entries import (
 from homeassistant.core import callback
 from homeassistant.helpers import selector
 
-from .client import PhilipsHumidifierClient
+from .client import PhilipsHumidifierClient, PhilipsHumidifierConnectionError
 from .const import (
     CONF_DEVICE_ID,
     CONF_LOCAL_KEY,
@@ -23,6 +24,8 @@ from .const import (
     MAX_SCAN_INTERVAL,
     MIN_SCAN_INTERVAL,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def _user_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
@@ -81,7 +84,23 @@ class PhilipsHumidifierConfigFlow(ConfigFlow, domain=DOMAIN):
                     user_input[CONF_LOCAL_KEY],
                 )
                 await self.hass.async_add_executor_job(client.status)
+            except PhilipsHumidifierConnectionError as err:
+                _LOGGER.warning(
+                    "Could not connect to %s: %s", user_input["host"], err
+                )
+                message = str(err).lower()
+                errors["base"] = (
+                    "invalid_auth"
+                    if any(
+                        marker in message
+                        for marker in ("key", "payload", "904", "914")
+                    )
+                    else "cannot_connect"
+                )
             except Exception:
+                _LOGGER.exception(
+                    "Unexpected error while connecting to %s", user_input["host"]
+                )
                 errors["base"] = "cannot_connect"
             else:
                 return self.async_create_entry(

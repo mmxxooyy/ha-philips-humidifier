@@ -41,7 +41,10 @@ class PhilipsHumidifierClient:
                 getattr(device, "last_error", None) or "No status returned"
             )
         if error := status.get("Error"):
-            raise PhilipsHumidifierConnectionError(str(error))
+            code = status.get("Err")
+            raise PhilipsHumidifierConnectionError(
+                f"{error} ({code})" if code is not None else str(error)
+            )
         if not isinstance(status.get("dps"), dict):
             raise PhilipsHumidifierConnectionError("Tuya response has no DPS object")
         return status
@@ -58,9 +61,13 @@ class PhilipsHumidifierClient:
         try:
             result = device.set_value(int(dp), value)
             if not isinstance(result, dict) or result.get("Error"):
-                raise PhilipsHumidifierConnectionError(
-                    str(result.get("Error") if isinstance(result, dict) else result)
-                )
+                if isinstance(result, dict):
+                    detail = result.get("Error")
+                    if result.get("Err") is not None:
+                        detail = f"{detail} ({result['Err']})"
+                else:
+                    detail = result
+                raise PhilipsHumidifierConnectionError(str(detail))
 
             time.sleep(0.6)
             status = device.status()

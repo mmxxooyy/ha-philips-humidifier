@@ -18,7 +18,8 @@
       }
     },
     "error": {
-      "cannot_connect": "无法连接或认证加湿器。"
+      "cannot_connect": "无法连接或认证加湿器。",
+      "invalid_auth": "Local Key 或协议版本不正确，请检查 16 位密钥是否完整。"
     },
     "abort": {
       "already_configured": "该加湿器已经配置。"

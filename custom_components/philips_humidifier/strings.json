@@ -18,7 +18,8 @@
       }
     },
     "error": {
-      "cannot_connect": "Unable to connect or authenticate to the humidifier."
+      "cannot_connect": "Unable to connect or authenticate to the humidifier.",
+      "invalid_auth": "The Local Key or protocol version is wrong. Check the 16-character key."
     },
     "abort": {
       "already_configured": "This humidifier is already configured."
