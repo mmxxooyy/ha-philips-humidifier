@@ -22,7 +22,8 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
 
 All writes are sent over the local network and confirmed by re-reading the
-device state.
+device state. Selecting a light mode while the brightness is Off also sets the
+brightness back to Bright, otherwise the device would keep the light dark.
 
 ## Installation
 

@@ -119,6 +119,14 @@ class PhilipsEnumSelect(PhilipsHumidifierEntity, SelectEntity):
         return self.entity_description.from_dp.get(value)
 
     async def async_select_option(self, option: str) -> None:
+        if (
+            self.entity_description.dp == DP_LIGHT_MODE
+            and option != "off"
+            and self.dps.get(DP_LIGHT_BRIGHTNESS) == "Off"
+        ):
+            # The device keeps DP 106 at Off, so the chosen light would stay
+            # dark. Turn the brightness back on with the mode change.
+            await self.coordinator.async_set_dp(DP_LIGHT_BRIGHTNESS, "Bright")
         await self.coordinator.async_set_dp(
             self.entity_description.dp,
             self.entity_description.to_dp[option],
