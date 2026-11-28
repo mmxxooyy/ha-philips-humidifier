@@ -145,17 +145,20 @@ logger:
 | 6 | Operating mode (`Auto_mode`, `Sleep_mode`) |
 | 10 | Current humidity |
 | 14 | Current temperature |
+| 19 | Countdown / timer status |
+| 29 | Child lock |
 | 101 | Filter remaining percentage |
 | 102 | Filter lifetime |
 | 103 | Target humidity |
 | 104 | Light mode (`humid_mode`, `ambient_warm`, `ambient_dawn`, `ambient_calm`, `ambient_breath`, `light_off`) |
-| 105 | Continuous monitoring |
+| 105 | Read-only status; always `true` so far, purpose unconfirmed |
 | 106 | Light brightness (`Off`, `Low`, `Bright`) |
-| 107 | Child lock |
-| 108 | Sound |
+| 107 | Sound |
+| 108 | Continuous monitoring |
 | 109 | Minimum target humidity |
 | 111 / 112 | Runtime counters |
-| 115 | Filter dry mode |
+| 113 | Filter smart dry mode |
+| 115 | Writable, but no visible effect in the app; not exposed |
 
 Unknown DPS values are preserved in coordinator data and appear in downloaded
 diagnostics. They are intentionally not exposed as writable controls until
