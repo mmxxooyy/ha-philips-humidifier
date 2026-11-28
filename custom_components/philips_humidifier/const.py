@@ -46,6 +46,8 @@ LIGHT_AMBIENT_BREATH: Final = "ambient_breath"
 
 MODE_AUTO: Final = "Auto_mode"
 MODE_SLEEP: Final = "Sleep_mode"
+MODE_MEDIUM: Final = "Medium_mode"
+MODE_HIGH: Final = "High_mode"
 
 MANUFACTURER: Final = "Philips"
 MODEL: Final = "HU5710/10"

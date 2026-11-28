@@ -42,9 +42,19 @@ SELECTS: tuple[PhilipsSelectDescription, ...] = (
         translation_key="operating_mode",
         dp=DP_OPERATING_MODE,
         icon="mdi:weather-night",
-        options=("auto", "sleep"),
-        to_dp={"auto": "Auto_mode", "sleep": "Sleep_mode"},
-        from_dp={"Auto_mode": "auto", "Sleep_mode": "sleep"},
+        options=("auto", "sleep", "medium", "high"),
+        to_dp={
+            "auto": "Auto_mode",
+            "sleep": "Sleep_mode",
+            "medium": "Medium_mode",
+            "high": "High_mode",
+        },
+        from_dp={
+            "Auto_mode": "auto",
+            "Sleep_mode": "sleep",
+            "Medium_mode": "medium",
+            "High_mode": "high",
+        },
     ),
     PhilipsSelectDescription(
         key="light_mode_select",

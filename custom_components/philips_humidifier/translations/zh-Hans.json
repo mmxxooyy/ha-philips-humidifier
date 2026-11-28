@@ -69,7 +69,9 @@
         "name": "运行模式",
         "state": {
           "auto": "自动",
-          "sleep": "睡眠"
+          "sleep": "睡眠",
+          "medium": "中湿度",
+          "high": "高湿度"
         }
       },
       "light_mode": {

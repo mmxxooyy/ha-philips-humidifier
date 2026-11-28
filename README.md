@@ -19,7 +19,7 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | Platform | Entities |
 | --- | --- |
 | `humidifier` | Power on/off, current humidity, target humidity (20–70 %) |
-| `select` | Operating mode (Auto / Sleep), light mode (Humidity, four ambient scenes, Off), light brightness (Off / Dim / Bright) |
+| `select` | Operating mode (Auto / Sleep / Medium humidity / High humidity), light mode (Humidity, four ambient scenes, Off), light brightness (Off / Dim / Bright) |
 | `sensor` | Temperature, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default) |
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
 
@@ -106,7 +106,7 @@ logger:
 | DP | Purpose |
 | --- | --- |
 | 1 | Power |
-| 6 | Operating mode (`Auto_mode`, `Sleep_mode`) |
+| 6 | Operating mode (`Auto_mode`, `Sleep_mode`, `Medium_mode`, `High_mode`) |
 | 10 | Current humidity |
 | 14 | Current temperature |
 | 19 | Countdown / timer status |
@@ -129,7 +129,7 @@ diagnostics. They are intentionally not exposed as writable controls until
 their semantics are confirmed. The enum value sets below were verified by
 writing each candidate to the device and reading it back:
 
-- DP 6 operating mode: `Auto_mode`, `Sleep_mode`
+- DP 6 operating mode: `Auto_mode`, `Sleep_mode`, `Medium_mode`, `High_mode`
 - DP 104 light mode: `humid_mode` (Humidity), `ambient_warm` (Warm sunset),
   `ambient_dawn` (Orange dawn), `ambient_calm` (Clear blue sky),
   `ambient_breath` (Romantic gradient), `light_off` (Off)

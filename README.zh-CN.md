@@ -17,7 +17,7 @@
 | 平台 | 实体 |
 | --- | --- |
 | `humidifier` | 电源开关、当前湿度、目标湿度（20–70 %） |
-| `select` | 运行模式（自动 / 睡眠）、灯光模式（湿度灯、四种氛围灯、关闭）、灯光亮度（关闭 / 暗 / 亮） |
+| `select` | 运行模式（自动 / 睡眠 / 中湿度 / 高湿度）、灯光模式（湿度灯、四种氛围灯、关闭）、灯光亮度（关闭 / 暗 / 亮） |
 | `sensor` | 温度、滤网剩余百分比、滤网寿命（诊断）、运行模式（诊断，默认禁用） |
 | `switch` | 童锁、声音、持续监控、滤网智能风干 |
 
@@ -97,7 +97,7 @@ logger:
 | DP | 用途 |
 | --- | --- |
 | 1 | 电源 |
-| 6 | 运行模式（`Auto_mode`、`Sleep_mode`） |
+| 6 | 运行模式（`Auto_mode`、`Sleep_mode`、`Medium_mode`、`High_mode`） |
 | 10 | 当前湿度 |
 | 14 | 当前温度 |
 | 19 | 倒计时 / 定时状态 |
@@ -119,7 +119,7 @@ logger:
 确认之前，它们不会作为可写控件暴露。下面的枚举值集合是通过把每个候选值写入
 设备并回读验证的：
 
-- DP 6 运行模式：`Auto_mode`、`Sleep_mode`
+- DP 6 运行模式：`Auto_mode`、`Sleep_mode`、`Medium_mode`、`High_mode`
 - DP 104 灯光模式：`humid_mode`（湿度灯）、`ambient_warm`（暖黄落日）、
   `ambient_dawn`（橘彩晨光）、`ambient_calm`（浅蓝晴空）、
   `ambient_breath`（浪漫渐变）、`light_off`（关闭）

@@ -69,7 +69,9 @@
         "name": "Operating mode",
         "state": {
           "auto": "Auto",
-          "sleep": "Sleep"
+          "sleep": "Sleep",
+          "medium": "Medium humidity",
+          "high": "High humidity"
         }
       },
       "light_mode": {
