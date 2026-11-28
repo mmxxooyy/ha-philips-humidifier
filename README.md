@@ -1,5 +1,7 @@
 # Philips HU5710 Home Assistant Integration
 
+English | [简体中文](README.zh-CN.md)
+
 Local Home Assistant integration for the Philips HU5710/10 humidifier
 (Philips Smart Home / 飞利浦智慧家 App).
 
@@ -33,35 +35,22 @@ compatible repository: `hacs.json` in the root and the integration under
 
 ### Marketplace / HACS custom repository
 
-Marketplace and HACS install from GitHub, so the repository must be published
-first. Custom repositories must be public: the GitHub connection Marketplace
-uses only reads public information.
+The repository is published at
+`https://github.com/mmxxooyy/ha-philips-humidifier`. Custom repositories must
+be public, because the GitHub connection used by Marketplace only reads public
+information.
 
-1. Create an empty public GitHub repository and push this project to it:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "Philips HU5710 local integration"
-   git branch -M main
-   git remote add origin git@github.com:<user>/<repo>.git
-   git push -u origin main
-   ```
-
-   `.gitignore` excludes captured HAR files, APKs and other development
-   artifacts, so they are not published.
-
-2. In Home Assistant open **Settings → Devices & services → Add integration →
+1. In Home Assistant open **Settings → Devices & services → Add integration →
    Marketplace** and connect your GitHub account (device-code flow; no password
    is entered in Home Assistant).
-3. In Marketplace choose **Add custom repository**, enter `<user>/<repo>` and
-   select the **Integration** category.
-4. Install **Philips Humidifier Local** and restart Home Assistant.
-5. Add the integration under **Settings → Devices & services**.
+2. In Marketplace choose **Add custom repository**, enter
+   `mmxxooyy/ha-philips-humidifier` and select the **Integration** category.
+3. Install **Philips Humidifier Local** and restart Home Assistant.
+4. Add the integration under **Settings → Devices & services**.
 
-Marketplace follows the default branch for custom repositories, so a later
-`git push` shows up as an update on the repository's update entity. No GitHub
-release is required; tags/releases are optional.
+Marketplace follows the default branch for custom repositories, so a new push
+to the default branch shows up as an update on the repository's update entity.
+No GitHub release is required; tags/releases are optional.
 
 ### HACS (custom repository)
 
@@ -79,31 +68,6 @@ release is required; tags/releases are optional.
 5. Enter the humidifier IP address, Tuya device ID, and Local Key.
 
 A DHCP reservation is recommended because the integration uses a fixed host.
-
-## 中文说明
-
-推荐通过 Marketplace（原 HACS）安装，它会从 GitHub 仓库拉取并自动检查更新：
-
-1. 先把本项目推送到一个**公开**的 GitHub 仓库（Marketplace 的自定义仓库只读取公开信息）：
-   ```bash
-   git init
-   git add .
-   git commit -m "Philips HU5710 local integration"
-   git branch -M main
-   git remote add origin git@github.com:<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-2. Home Assistant → **设置 → 设备与服务 → 添加集成 → Marketplace**，按提示连接 GitHub（设备码登录，不需要在 HA 中输入密码）。
-3. 在 Marketplace 中选择**添加自定义仓库**，填写 `<用户名>/<仓库名>`，类别选 **Integration**。
-4. 安装 **Philips Humidifier Local**，重启 Home Assistant。
-5. 再到 **设置 → 设备与服务 → 添加集成** 搜索 Philips Humidifier Local，填写设备信息。
-
-之后每次 `git push` 到默认分支，Marketplace 的更新实体会提示升级，无需手动复制文件。
-不想用 Marketplace 时，也可以把 `custom_components/philips_humidifier` 目录手动复制到
-HA 的 `config/custom_components/` 下再重启。
-
-建议在路由器中为加湿器设置 DHCP 静态租约，否则 IP 变化后需要重新配置。
-Local Key 属于敏感信息，只保存在 Home Assistant 的配置条目中，诊断信息会自动隐藏。
 
 ## Getting the device ID and Local Key
 
@@ -173,8 +137,5 @@ writing each candidate to the device and reading it back:
 
 ## Security
 
-- The Local Key is stored in the Home Assistant config entry, not in this
-  repository.
-- Diagnostics redact the key.
-- Captured `.har` files, diagnostic APKs, and hook tooling used during
-  development are excluded via `.gitignore` and must not be published.
+The Local Key is stored in the Home Assistant config entry, not in this
+repository, and diagnostics redact it.
