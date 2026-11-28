@@ -17,7 +17,7 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | Platform | Entities |
 | --- | --- |
 | `humidifier` | Power on/off, current humidity, target humidity (20–70 %) |
-| `select` | Operating mode (Auto / Sleep), light mode (Off / Humidity), light brightness (Off / Low / Bright) |
+| `select` | Operating mode (Auto / Sleep), light mode (Off / Humidity), light brightness (Off / Dim / Bright) |
 | `sensor` | Temperature, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default) |
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
 
@@ -163,7 +163,7 @@ writing each candidate to the device and reading it back:
 
 - DP 6 operating mode: `Auto_mode`, `Sleep_mode`
 - DP 104 light mode: `light_off`, `humid_mode`
-- DP 106 light brightness: `Off`, `Low`, `Bright`
+- DP 106 light brightness: `Off`, `Low`, `Bright` (shown as Off / Dim / Bright, matching the app)
 
 ## Security
 

@@ -83,7 +83,7 @@
         "name": "Light brightness",
         "state": {
           "off": "Off",
-          "low": "Low",
+          "low": "Dim",
           "bright": "Bright"
         }
       }
