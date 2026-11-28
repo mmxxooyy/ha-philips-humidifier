@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接飞利浦 HU5710 加湿器",
+        "description": "请输入设备的局域网连接信息。",
+        "data": {
+          "name": "名称",
+          "host": "主机名或 IP 地址",
+          "device_id": "Tuya 设备 ID",
+          "local_key": "Tuya Local Key",
+          "scan_interval": "轮询间隔（秒）"
+        },
+        "data_description": {
+          "host": "建议在路由器中为设备设置 DHCP 静态租约。",
+          "local_key": "密钥仅保存在 Home Assistant 配置条目中。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接或认证加湿器。"
+    },
+    "abort": {
+      "already_configured": "该加湿器已经配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "飞利浦加湿器选项",
+        "data": {
+          "scan_interval": "轮询间隔（秒）"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "温度"
+      },
+      "filter_remaining": {
+        "name": "滤网剩余寿命"
+      },
+      "filter_lifetime": {
+        "name": "滤网总寿命"
+      },
+      "operating_mode": {
+        "name": "运行模式"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "童锁"
+      },
+      "sound": {
+        "name": "声音"
+      },
+      "continuous_monitoring": {
+        "name": "持续监控"
+      },
+      "filter_dry": {
+        "name": "滤网智能风干"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "运行模式",
+        "state": {
+          "auto": "自动",
+          "sleep": "睡眠"
+        }
+      },
+      "light_mode": {
+        "name": "灯光模式",
+        "state": {
+          "off": "关闭",
+          "humidity": "湿度显示"
+        }
+      },
+      "light_brightness": {
+        "name": "灯光亮度",
+        "state": {
+          "off": "关闭",
+          "low": "低",
+          "bright": "高"
+        }
+      }
+    }
+  }
+}

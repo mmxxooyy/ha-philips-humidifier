@@ -1,0 +1,11 @@
+# Reverse-engineering artifacts (may contain session tokens, keys, or device data)
+*.har
+*.apk
+snapshot.json
+*.log
+tools/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

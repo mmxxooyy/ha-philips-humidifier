@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a Philips HU5710 humidifier",
+        "description": "Enter the device's local network connection details.",
+        "data": {
+          "name": "Name",
+          "host": "Host or IP address",
+          "device_id": "Tuya device ID",
+          "local_key": "Tuya Local Key",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "host": "A DHCP reservation is recommended.",
+          "local_key": "The key is stored only in the Home Assistant config entry."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect or authenticate to the humidifier."
+    },
+    "abort": {
+      "already_configured": "This humidifier is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Philips humidifier options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "filter_remaining": {
+        "name": "Filter remaining"
+      },
+      "filter_lifetime": {
+        "name": "Filter lifetime"
+      },
+      "operating_mode": {
+        "name": "Operating mode"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "sound": {
+        "name": "Sound"
+      },
+      "continuous_monitoring": {
+        "name": "Continuous monitoring"
+      },
+      "filter_dry": {
+        "name": "Filter dry mode"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "auto": "Auto",
+          "sleep": "Sleep"
+        }
+      },
+      "light_mode": {
+        "name": "Light mode",
+        "state": {
+          "off": "Off",
+          "humidity": "Humidity"
+        }
+      },
+      "light_brightness": {
+        "name": "Light brightness",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "bright": "Bright"
+        }
+      }
+    }
+  }
+}
