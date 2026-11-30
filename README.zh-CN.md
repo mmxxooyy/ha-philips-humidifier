@@ -74,7 +74,113 @@ Marketplace 对自定义仓库跟随默认分支，所以向默认分支推送�
 - 在飞利浦智慧家 App 登录状态下，对 App 做一次性 Android 诊断（本集成验证时
   使用的方法）。请把该密钥当作密码对待：不要粘贴到 issue、日志或截图中。
 
-如果设备重新配网，Local Key 会变化，需要在集成选项中更新。
+如果设备重新配网，Local Key 会变化：删除该集成条目，再用新的 Key 重新添加即可。
+只要集成名称保持不变，实体 ID 不会变化。
+
+## 示例脚本与自动化
+
+动作放在脚本里，自动化只负责定时触发。这样同一套动作可以被自动化、仪表盘按钮和
+家庭 App 共用。下面的例子每天 20:00 开机（自动模式、目标 60%、湿度灯 + 暗），
+23:00 切到睡眠模式并关灯，07:30 关闭。实体 ID 请按自己的安装调整。
+
+### 脚本（动作）
+
+```yaml
+# scripts.yaml
+philips_evening_on:
+  alias: 加湿器晚间开启
+  mode: single
+  sequence:
+    - action: humidifier.turn_on
+      target:
+        entity_id: humidifier.philips_humidifier
+    - delay: "00:00:02"
+    - action: humidifier.set_humidity
+      target:
+        entity_id: humidifier.philips_humidifier
+      data:
+        humidity: 60
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_operating_mode
+      data:
+        option: auto
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_mode
+      data:
+        option: humidity
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_brightness
+      data:
+        option: low
+
+philips_night_sleep:
+  alias: 加湿器夜间睡眠
+  mode: single
+  sequence:
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_operating_mode
+      data:
+        option: sleep
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_mode
+      data:
+        option: off
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_brightness
+      data:
+        option: off
+
+philips_morning_off:
+  alias: 加湿器早晨关闭
+  mode: single
+  sequence:
+    - action: humidifier.turn_off
+      target:
+        entity_id: humidifier.philips_humidifier
+```
+
+### 自动化（只负责定时）
+
+```yaml
+# automations.yaml
+- alias: 加湿器 - 20:00 开启
+  triggers:
+    - trigger: time
+      at: "20:00:00"
+  actions:
+    - action: script.philips_evening_on
+  mode: single
+
+- alias: 加湿器 - 23:00 睡眠关灯
+  triggers:
+    - trigger: time
+      at: "23:00:00"
+  actions:
+    - action: script.philips_night_sleep
+  mode: single
+
+- alias: 加湿器 - 07:30 关闭
+  triggers:
+    - trigger: time
+      at: "07:30:00"
+  actions:
+    - action: script.philips_morning_off
+  mode: single
+```
+
+注意：
+
+- 先设灯光模式、再设亮度：亮度为 Off 时切换灯光模式会先恢复成 Bright，把亮度
+  放在最后才能保证结果是暗。
+- 设备在切到睡眠模式时会把目标湿度改成 70%。
+- HomeKit 集成会把 `script` 实体暴露成“只触发”的开关。要单独勾选这三个脚本
+  实体（不要勾整个 `script` 域），才能在家庭 App 里触发。
 
 ## 故障排查
 

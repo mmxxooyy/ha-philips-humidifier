@@ -82,8 +82,119 @@ Ways to obtain them:
   is logged in (the method used to validate this integration). Treat the key as
   a password: do not paste it into issues, logs, or screenshots.
 
-If the device is re-paired, the Local Key changes and must be updated in the
-integration options.
+If the device is re-paired, the Local Key changes: remove the integration
+entry and add it again with the new key. Entity IDs are preserved as long as
+the entry name stays the same.
+
+## Example scripts and automations
+
+The actions live in scripts; the automations only supply the time trigger.
+This keeps the same routines callable from automations, dashboard buttons and
+the Home app. The examples turn the humidifier on at 20:00 (auto mode, 60 %
+target, humidity light at Low), switch it to Sleep with the light off at
+23:00, and turn it off at 07:30. Adjust the entity IDs to match your
+installation.
+
+### Scripts (the actions)
+
+```yaml
+# scripts.yaml
+philips_evening_on:
+  alias: Philips humidifier evening on
+  mode: single
+  sequence:
+    - action: humidifier.turn_on
+      target:
+        entity_id: humidifier.philips_humidifier
+    - delay: "00:00:02"
+    - action: humidifier.set_humidity
+      target:
+        entity_id: humidifier.philips_humidifier
+      data:
+        humidity: 60
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_operating_mode
+      data:
+        option: auto
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_mode
+      data:
+        option: humidity
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_brightness
+      data:
+        option: low
+
+philips_night_sleep:
+  alias: Philips humidifier night sleep
+  mode: single
+  sequence:
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_operating_mode
+      data:
+        option: sleep
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_mode
+      data:
+        option: off
+    - action: select.select_option
+      target:
+        entity_id: select.philips_humidifier_light_brightness
+      data:
+        option: off
+
+philips_morning_off:
+  alias: Philips humidifier morning off
+  mode: single
+  sequence:
+    - action: humidifier.turn_off
+      target:
+        entity_id: humidifier.philips_humidifier
+```
+
+### Automations (timing only)
+
+```yaml
+# automations.yaml
+- alias: Philips humidifier 20:00 on
+  triggers:
+    - trigger: time
+      at: "20:00:00"
+  actions:
+    - action: script.philips_evening_on
+  mode: single
+
+- alias: Philips humidifier 23:00 sleep
+  triggers:
+    - trigger: time
+      at: "23:00:00"
+  actions:
+    - action: script.philips_night_sleep
+  mode: single
+
+- alias: Philips humidifier 07:30 off
+  triggers:
+    - trigger: time
+      at: "07:30:00"
+  actions:
+    - action: script.philips_morning_off
+  mode: single
+```
+
+Notes:
+
+- Set the light mode before the brightness: choosing a mode while the
+  brightness is Off restores Bright first, so the brightness step must come
+  last to end up with Low.
+- The device sets the target humidity to 70 % when Sleep mode is selected.
+- The HomeKit integration exposes `script` entities as activate-only switches.
+  Include the three scripts individually (not the whole `script` domain) to
+  trigger them from the Home app.
 
 ## Troubleshooting
 
