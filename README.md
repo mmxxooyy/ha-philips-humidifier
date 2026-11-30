@@ -99,8 +99,8 @@ installation.
 
 ```yaml
 # scripts.yaml
-philips_evening_on:
-  alias: Philips humidifier evening on
+turn_on_philips_humidifier:
+  alias: Turn on Philips humidifier
   mode: single
   sequence:
     - action: humidifier.turn_on
@@ -128,8 +128,8 @@ philips_evening_on:
       data:
         option: low
 
-philips_night_sleep:
-  alias: Philips humidifier night sleep
+set_sleep_philips_humidifier:
+  alias: Set Philips humidifier to sleep
   mode: single
   sequence:
     - action: select.select_option
@@ -141,15 +141,15 @@ philips_night_sleep:
       target:
         entity_id: select.philips_humidifier_light_mode
       data:
-        option: off
+        option: "off"
     - action: select.select_option
       target:
         entity_id: select.philips_humidifier_light_brightness
       data:
-        option: off
+        option: "off"
 
-philips_morning_off:
-  alias: Philips humidifier morning off
+turn_off_philips_humidifier:
+  alias: Turn off Philips humidifier
   mode: single
   sequence:
     - action: humidifier.turn_off
@@ -166,7 +166,7 @@ philips_morning_off:
     - trigger: time
       at: "20:00:00"
   actions:
-    - action: script.philips_evening_on
+    - action: script.turn_on_philips_humidifier
   mode: single
 
 - alias: Philips humidifier 23:00 sleep
@@ -174,7 +174,7 @@ philips_morning_off:
     - trigger: time
       at: "23:00:00"
   actions:
-    - action: script.philips_night_sleep
+    - action: script.set_sleep_philips_humidifier
   mode: single
 
 - alias: Philips humidifier 07:30 off
@@ -182,7 +182,7 @@ philips_morning_off:
     - trigger: time
       at: "07:30:00"
   actions:
-    - action: script.philips_morning_off
+    - action: script.turn_off_philips_humidifier
   mode: single
 ```
 
@@ -192,6 +192,8 @@ Notes:
   brightness is Off restores Bright first, so the brightness step must come
   last to end up with Low.
 - The device sets the target humidity to 70 % when Sleep mode is selected.
+- Quote `off` in `option:` (`option: "off"`). Unquoted `off` is parsed as the
+  boolean `false`, and the call fails with `option "False" is invalid`.
 - The HomeKit integration exposes `script` entities as activate-only switches.
   Include the three scripts individually (not the whole `script` domain) to
   trigger them from the Home app.

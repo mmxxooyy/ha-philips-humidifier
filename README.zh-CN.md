@@ -87,8 +87,8 @@ Marketplace 对自定义仓库跟随默认分支，所以向默认分支推送�
 
 ```yaml
 # scripts.yaml
-philips_evening_on:
-  alias: 加湿器晚间开启
+turn_on_philips_humidifier:
+  alias: 开启加湿器
   mode: single
   sequence:
     - action: humidifier.turn_on
@@ -116,8 +116,8 @@ philips_evening_on:
       data:
         option: low
 
-philips_night_sleep:
-  alias: 加湿器夜间睡眠
+set_sleep_philips_humidifier:
+  alias: 设置加湿器睡眠模式
   mode: single
   sequence:
     - action: select.select_option
@@ -129,15 +129,15 @@ philips_night_sleep:
       target:
         entity_id: select.philips_humidifier_light_mode
       data:
-        option: off
+        option: "off"
     - action: select.select_option
       target:
         entity_id: select.philips_humidifier_light_brightness
       data:
-        option: off
+        option: "off"
 
-philips_morning_off:
-  alias: 加湿器早晨关闭
+turn_off_philips_humidifier:
+  alias: 关闭加湿器
   mode: single
   sequence:
     - action: humidifier.turn_off
@@ -154,7 +154,7 @@ philips_morning_off:
     - trigger: time
       at: "20:00:00"
   actions:
-    - action: script.philips_evening_on
+    - action: script.turn_on_philips_humidifier
   mode: single
 
 - alias: 加湿器 - 23:00 睡眠关灯
@@ -162,7 +162,7 @@ philips_morning_off:
     - trigger: time
       at: "23:00:00"
   actions:
-    - action: script.philips_night_sleep
+    - action: script.set_sleep_philips_humidifier
   mode: single
 
 - alias: 加湿器 - 07:30 关闭
@@ -170,7 +170,7 @@ philips_morning_off:
     - trigger: time
       at: "07:30:00"
   actions:
-    - action: script.philips_morning_off
+    - action: script.turn_off_philips_humidifier
   mode: single
 ```
 
@@ -179,6 +179,8 @@ philips_morning_off:
 - 先设灯光模式、再设亮度：亮度为 Off 时切换灯光模式会先恢复成 Bright，把亮度
   放在最后才能保证结果是暗。
 - 设备在切到睡眠模式时会把目标湿度改成 70%。
+- `option:` 的值 `off` 必须加引号（`option: "off"`）。不加引号时 YAML 会把它解析
+  成布尔值 `false`，调用会报 `选项“False”无效`。
 - HomeKit 集成会把 `script` 实体暴露成“只触发”的开关。要单独勾选这三个脚本
   实体（不要勾整个 `script` 域），才能在家庭 App 里触发。
 
