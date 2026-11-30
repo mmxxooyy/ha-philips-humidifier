@@ -107,8 +107,8 @@ logger:
 | --- | --- |
 | 1 | Power |
 | 6 | Operating mode (`Auto_mode`, `Sleep_mode`, `Medium_mode`, `High_mode`) |
-| 10 | Current humidity |
-| 14 | Current temperature |
+| 10 | Current temperature |
+| 14 | Current humidity |
 | 19 | Countdown / timer status |
 | 29 | Child lock |
 | 101 | Filter remaining percentage |
