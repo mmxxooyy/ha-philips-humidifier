@@ -37,6 +37,9 @@
   },
   "entity": {
     "sensor": {
+      "humidity": {
+        "name": "Humidity"
+      },
       "temperature": {
         "name": "Temperature"
       },

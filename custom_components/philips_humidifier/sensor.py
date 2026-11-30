@@ -16,6 +16,7 @@ from homeassistant.helpers.entity import EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
+    DP_CURRENT_HUMIDITY,
     DP_CURRENT_TEMPERATURE,
     DP_FILTER_LIFETIME,
     DP_FILTER_REMAINING,
@@ -34,6 +35,16 @@ class PhilipsSensorDescription(SensorEntityDescription):
 
 SENSORS: tuple[PhilipsSensorDescription, ...] = (
     PhilipsSensorDescription(
+        key="humidity",
+        translation_key="humidity",
+        dp=DP_CURRENT_HUMIDITY,
+        device_class=SensorDeviceClass.HUMIDITY,
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda value: _to_float(value),
+    ),
+    PhilipsSensorDescription(
         key="temperature",
         translation_key="temperature",
         dp=DP_CURRENT_TEMPERATURE,
@@ -41,6 +52,7 @@ SENSORS: tuple[PhilipsSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        entity_registry_enabled_default=False,
         value_fn=lambda value: _to_float(value),
     ),
     PhilipsSensorDescription(

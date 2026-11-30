@@ -20,7 +20,7 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | --- | --- |
 | `humidifier` | Power on/off, current humidity, target humidity (20–70 %) |
 | `select` | Operating mode (Auto / Sleep / Medium humidity / High humidity), light mode (Humidity, four ambient scenes, Off), light brightness (Off / Dim / Bright) |
-| `sensor` | Temperature, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default) |
+| `sensor` | Humidity, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default), temperature (disabled by default) |
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
 
 All writes are sent over the local network and confirmed by re-reading the
