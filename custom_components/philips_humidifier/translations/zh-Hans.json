@@ -36,6 +36,11 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "缺水"
+      }
+    },
     "sensor": {
       "humidity": {
         "name": "湿度"

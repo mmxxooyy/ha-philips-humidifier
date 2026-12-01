@@ -36,6 +36,8 @@ DP_RUNTIME_A: Final = "111"
 DP_RUNTIME_B: Final = "112"
 DP_FILTER_DRY: Final = "113"
 DP_UNKNOWN_115: Final = "115"  # writable; no visible effect in the app
+# Minutes since the tank ran dry; 0 while water is present.
+DP_WATER_SHORTAGE: Final = "116"
 
 LIGHT_OFF: Final = "light_off"
 LIGHT_HUMIDITY: Final = "humid_mode"

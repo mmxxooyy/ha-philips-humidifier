@@ -8,6 +8,7 @@ from .const import DOMAIN
 from .coordinator import PhilipsHumidifierCoordinator
 
 PLATFORMS = [
+    Platform.BINARY_SENSOR,
     Platform.HUMIDIFIER,
     Platform.SELECT,
     Platform.SENSOR,

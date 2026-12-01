@@ -19,6 +19,7 @@ directly to `TCP 6668` and does not depend on the Philips cloud.
 | Platform | Entities |
 | --- | --- |
 | `humidifier` | Power on/off, current humidity, target humidity (20–70 %) |
+| `binary_sensor` | Water shortage (tank run dry) |
 | `select` | Operating mode (Auto / Sleep / Medium humidity / High humidity), light mode (Humidity, four ambient scenes, Off), light brightness (Off / Dim / Bright) |
 | `sensor` | Humidity, filter remaining %, filter lifetime (diagnostic), operating mode (diagnostic, disabled by default), temperature (disabled by default) |
 | `switch` | Child lock, sound, continuous monitoring, filter dry mode |
@@ -236,6 +237,7 @@ logger:
 | 111 / 112 | Runtime counters |
 | 113 | Filter smart dry mode |
 | 115 | Writable, but no visible effect in the app; not exposed |
+| 116 | Minutes since the tank ran dry; 0 while water is present, counts up while empty |
 
 Unknown DPS values are preserved in coordinator data and appear in downloaded
 diagnostics. They are intentionally not exposed as writable controls until

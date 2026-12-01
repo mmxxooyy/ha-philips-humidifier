@@ -36,6 +36,11 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "water_shortage": {
+        "name": "Water shortage"
+      }
+    },
     "sensor": {
       "humidity": {
         "name": "Humidity"
